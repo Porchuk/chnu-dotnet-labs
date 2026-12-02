@@ -1,0 +1,6 @@
+@model Product
+<div asp-validation-summary="ModelOnly"></div>
+<p><label asp-for="Name"></label> <input asp-for="Name"> <span asp-validation-for="Name"></span></p>
+<p><label asp-for="Price"></label> <input asp-for="Price"> <span asp-validation-for="Price"></span></p>
+<p><label asp-for="Description"></label> <textarea asp-for="Description"></textarea> <span asp-validation-for="Description"></span></p>
+<p><label for="CategoryId">Category</label> <select asp-for="CategoryId" asp-items="ViewBag.Categories"><option value="">Choose a category</option></select> <span asp-validation-for="CategoryId"></span></p>
