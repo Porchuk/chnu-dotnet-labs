@@ -1,0 +1,20 @@
+@model PriceRow[]
+<h1>Edit @ViewBag.Type prices</h1>
+<form asp-action="Prices" asp-route-type="@ViewBag.Type" method="post">
+    <div asp-validation-summary="All"></div>
+    <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Price</th></tr></thead>
+        <tbody>
+        @for (int i = 0; i < Model.Length; i++)
+        {
+            <tr>
+                <td>@Model[i].Id<input type="hidden" name="rows[@i].Id" value="@Model[i].Id"></td>
+                <td>@Model[i].Name</td>
+                <td>@Html.TextBox($"rows[{i}].Price", Model[i].Price) @Html.ValidationMessage($"rows[{i}].Price")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <button type="submit">Save</button>
+</form>
+<a asp-action="Index">All products</a>

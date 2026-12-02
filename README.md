@@ -1,2 +1,21 @@
-# chnu-dotnet-labs
-ASP.NET Core MVC laboratory projects for the ChNU C# and .NET course
+# C# та .NET — лабораторні роботи ЧНУ
+
+Проєкти розраховані на .NET 8. Запускайте команду з кореня репозиторію після завантаження та розпакування відповідної роботи.
+
+| Робота | Запуск | Що перевірити |
+| --- | --- | --- |
+| 1. Контролери | `dotnet run --project Lab01` | `/triangle/Info?side1=3&side2=4&side3=5`, `Area`, `Perimeter`, класифікація та порівняння трикутників |
+| 2. Представлення | `dotnet run --project Lab02` | Відкрити Sprint Tasks, пройти Razor-представлення та надіслати Shopping Cart |
+| Проєкт. Products CRUD | `dotnet run --project ProductsCrud` | Створити, відредагувати, переглянути та видалити продукт у `/Products` |
+| 3. Маршрутизація | `dotnet run --project Lab03` | `/items`, `/products/1`, `/products/new`, фільтрація та сторінка відсутнього продукту |
+| 4. Моделі | `dotnet run --project Lab04` | Валідація продуктів, редагування цін за типом і створення користувача з query string |
+| 5. Проєкт з EFC | `dotnet run --project Lab05` | Магазини, клієнти, товари й замовлення. База SQLite створюється при першому запуску |
+| 6. Модульне тестування | `dotnet test Lab06/ShoppingSystem.sln` | NUnit, Moq та CRUD через SQLite in-memory |
+
+## Проєкт Lab02. Products CRUD
+
+- Відкрити `/Products` і перевірити два початкові товари та категорії.
+- Створити товар через **Create product**. Перевірити помилки з порожнім ім’ям і ціною поза діапазоном.
+- Відредагувати товар, змінити категорію та перевірити зміни в **Details**.
+- Підтвердити видалення та перевірити список.
+- Переглянути JSON за `/products/1/info` та журнал HTTP-запитів у консолі.

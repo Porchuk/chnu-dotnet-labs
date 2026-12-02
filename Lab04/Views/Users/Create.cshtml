@@ -1,0 +1,9 @@
+@model UserInput
+<h1>Add user</h1>
+<form asp-action="Create" asp-route-firstName="@Model.FirstName" asp-route-lastName="@Model.LastName" asp-route-email="@Model.Email" method="post">
+    <div asp-validation-summary="All"></div>
+    <p><label asp-for="FirstName"></label> <input asp-for="FirstName" readonly></p>
+    <p><label asp-for="LastName"></label> <input asp-for="LastName" readonly></p>
+    <p><label asp-for="Email"></label> <input asp-for="Email" readonly></p>
+    <button type="submit">Save</button>
+</form>

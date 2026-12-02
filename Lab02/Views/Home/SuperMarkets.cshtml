@@ -1,0 +1,10 @@
+@{
+    var markets = (string[])ViewBag.Markets;
+}
+<h1>Supermarkets (@markets.Length)</h1>
+<ul>
+@foreach (var market in markets)
+{
+    <li>@market</li>
+}
+</ul>

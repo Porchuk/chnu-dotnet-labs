@@ -1,0 +1,23 @@
+@model List<Customer>
+<h1>Customers</h1>
+<a asp-action="Form">Create</a>
+<form asp-action="Index" method="get">
+    <label>Search by name <input name="search" value="@ViewBag.Search"></label>
+    <label>Sort <select name="sort">
+        <option value="">Last name (ascending)</option><option value="last-desc">Last name (descending)</option>
+        <option value="address">Address (ascending)</option><option value="address-desc">Address (descending)</option>
+    </select></label>
+    <button>Apply</button>
+</form>
+<table>
+    <thead><tr><th>FirstName</th><th>LastName</th><th>Address</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@item.FirstName</td><td>@item.LastName</td><td>@item.Address</td><td><a asp-action="Details" asp-route-id="@item.Id">Details</a>
+            <a asp-action="Form" asp-route-id="@item.Id">Edit</a></td></tr>
+    }
+    </tbody>
+</table>
+
+<a asp-controller="Shopping" asp-action="Index">Home</a>

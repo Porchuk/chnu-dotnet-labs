@@ -1,0 +1,11 @@
+@using Lab02.Models
+@{
+    var products = new List<Product> { new("Apples", 45), new("Milk", 55.5), new("Bread", 30) };
+}
+<h1>Products</h1>
+<ul>
+@foreach (var product in products)
+{
+    <li>@product.Name — @product.Price.ToString("0.00") UAH</li>
+}
+</ul>

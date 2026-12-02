@@ -1,0 +1,23 @@
+@model string[]
+@using Microsoft.AspNetCore.Mvc.Rendering
+<h1>Shopping Cart</h1>
+@if (ViewBag.Confirmation is string confirmation)
+{
+    <p role="status">@confirmation</p>
+}
+@using (Html.BeginForm("ShoppingCart", "Home", FormMethod.Post))
+{
+    @Html.ValidationSummary()
+    <p><label>Customer @Html.TextBox("customer", null, new { required = "required" })</label></p>
+    <p><label>Address @Html.TextBox("address", null, new { required = "required" })</label></p>
+    <p><label>Supermarket @Html.DropDownList("market", (SelectList)ViewBag.Markets)</label></p>
+    <fieldset>
+        <legend>Delivery date</legend>
+        @foreach (var date in Model)
+        {
+            <label>@Html.RadioButton("delivery", date, date == Model[0], new { id = $"delivery-{date}" }) @date</label>
+        }
+    </fieldset>
+    <p><label>Products @Html.ListBox("products", (MultiSelectList)ViewBag.Products)</label></p>
+    <button type="submit">Submit</button>
+}

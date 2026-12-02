@@ -1,0 +1,10 @@
+@model Product
+<h1>Product details</h1>
+<div asp-validation-summary="All"></div>
+<dl>
+<dt>Name</dt><dd>@Model.Name</dd>
+<dt>Price</dt><dd>@Model.Price</dd>
+</dl>
+<a asp-action="Form" asp-route-id="@Model.Id">Edit</a>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post"><button>Delete</button></form>
+<a asp-action="Index">Back to list</a>

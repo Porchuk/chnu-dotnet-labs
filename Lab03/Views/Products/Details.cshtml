@@ -1,0 +1,9 @@
+@model Product
+<h1>@Model.Name</h1>
+<dl>
+    <dt>Price</dt><dd>@Model.Price.ToString("F2")</dd>
+    <dt>Category</dt><dd>@Model.Category?.Name</dd>
+    <dt>Description</dt><dd>@Model.Description</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+<a asp-action="Index">All products</a>

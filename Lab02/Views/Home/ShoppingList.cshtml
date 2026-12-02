@@ -1,0 +1,9 @@
+@model Dictionary<string, int>
+<h1>Shopping List</h1>
+<ul>
+@foreach (var product in Model)
+{
+    <li>@product.Key: @product.Value</li>
+}
+</ul>
+@await Html.PartialAsync("TimeToBuy")

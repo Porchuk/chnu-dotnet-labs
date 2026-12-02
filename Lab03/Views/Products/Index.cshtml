@@ -1,0 +1,22 @@
+@model IReadOnlyList<Product>
+<h1>Products</h1>
+<p><a asp-action="Create">Create product</a></p>
+<form action="/products" method="get">
+    <label>Search <input name="search"></label>
+    <label>Maximum price <input name="maxPrice" type="number" min="0" step="0.01"></label>
+    <button type="submit">Filter</button>
+</form>
+<table>
+    <thead><tr><th>Name</th><th>Price</th><th>Category</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>@product.Name</td><td>@product.Price.ToString("F2")</td><td>@product.Category?.Name</td>
+            <td><a asp-action="Details" asp-route-id="@product.Id">Details</a>
+                <a asp-action="Edit" asp-route-id="@product.Id">Edit</a>
+                <a asp-action="Delete" asp-route-id="@product.Id">Delete</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

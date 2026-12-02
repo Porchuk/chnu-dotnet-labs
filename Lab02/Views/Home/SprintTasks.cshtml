@@ -1,0 +1,9 @@
+<h1>Sprint Tasks</h1>
+<nav>
+<ul>
+@foreach (var page in new[] { "Greetings", "ProductInfo", "SuperMarkets", "ShoppingList", "ShoppingCart" })
+{
+    <li>@Html.ActionLink(page, page)</li>
+}
+</ul>
+</nav>

@@ -1,0 +1,9 @@
+@model Supermarket
+<h1>@((bool)ViewBag.Edit ? "Edit" : "Create") supermarket</h1>
+<form asp-action="Form" asp-route-id="@((bool)ViewBag.Edit ? Model.Id : (int?)null)" method="post">
+    <div asp-validation-summary="All"></div>
+    <p><label asp-for="Name"></label> <input asp-for="Name"> <span asp-validation-for="Name"></span></p>
+    <p><label asp-for="Address"></label> <input asp-for="Address"> <span asp-validation-for="Address"></span></p>
+    <button>Save</button>
+</form>
+<a asp-action="Index">Back to list</a>

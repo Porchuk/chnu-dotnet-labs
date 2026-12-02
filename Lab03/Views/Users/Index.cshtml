@@ -1,0 +1,8 @@
+@model string[]
+<h1>Users</h1>
+<ul>
+@foreach (var user in Model)
+{
+    <li>@user</li>
+}
+</ul>

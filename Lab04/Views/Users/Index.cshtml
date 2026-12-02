@@ -1,0 +1,9 @@
+@model User[]
+<h1>Users</h1>
+<p>To add a user, supply firstName, lastName and email in the query string.</p>
+<ul>
+@foreach (var user in Model)
+{
+    <li><a asp-action="Details" asp-route-id="@user.Id">@user.FirstName @user.LastName</a></li>
+}
+</ul>

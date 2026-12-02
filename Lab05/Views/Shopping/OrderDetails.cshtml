@@ -1,0 +1,16 @@
+@model Order
+<h1>Order @Model.Id</h1>
+<p>@Model.Date.ToShortDateString() · @Model.Customer.FullName · @Model.Supermarket.Name</p>
+<table>
+    <thead><tr><th>Product</th><th>Quantity</th><th>Unit price</th><th>Line total</th></tr></thead>
+    <tbody>
+    @foreach (var line in Model.Details)
+    {
+        <tr><td>@line.Product.Name</td><td>@line.Quantity</td><td>@line.UnitPrice.ToString("F2")</td>
+            <td>@((line.Quantity * line.UnitPrice).ToString("F2"))</td></tr>
+    }
+    </tbody>
+</table>
+<p>Total: @Model.Details.Sum(d => d.Quantity * d.UnitPrice).ToString("F2")</p>
+<form asp-action="DeleteOrder" asp-route-id="@Model.Id" method="post"><button>Delete order</button></form>
+<a asp-action="Orders">All orders</a>

@@ -1,0 +1,22 @@
+@model List<Supermarket>
+<h1>Supermarkets</h1>
+<a asp-action="Form">Create</a>
+
+<table>
+    <thead><tr><th>Name</th><th>Address</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@item.Name</td><td>@item.Address</td><td><a asp-action="Details" asp-route-id="@item.Id">Details</a>
+            <a asp-action="Form" asp-route-id="@item.Id">Edit</a></td></tr>
+    }
+    </tbody>
+</table>
+<nav aria-label="Pages">
+@for (int number = 1; number <= (int)ViewBag.Pages; number++)
+{
+    if (number == (int)ViewBag.Page) { <strong>@number</strong> }
+    else { <a asp-action="Index" asp-route-page="@number">@number</a> }
+}
+</nav>
+<a asp-controller="Shopping" asp-action="Index">Home</a>

@@ -1,0 +1,14 @@
+@{
+    var morning = "Good morning!";
+    var evening = "Good evening!";
+    var now = DateTime.Now;
+}
+<h1>Greetings</h1>
+@if (now.Hour < 12)
+{
+    <p>@morning</p>
+}
+else
+{
+    <p>@evening</p>
+}

@@ -1,0 +1,22 @@
+@model OrderInput
+@{
+    var products = (List<Product>)ViewBag.Products;
+}
+<h1>Order form</h1>
+<form asp-action="OrderForm" asp-route-id="@ViewBag.OrderId" method="post">
+    <div asp-validation-summary="All"></div>
+    <p><label asp-for="Date"></label> <input asp-for="Date"></p>
+    <p><label for="CustomerId">Customer</label> <select asp-for="CustomerId" asp-items="ViewBag.Customers"><option value="">Select</option></select></p>
+    <p><label for="SupermarketId">Supermarket</label> <select asp-for="SupermarketId" asp-items="ViewBag.Supermarkets"><option value="">Select</option></select></p>
+    <fieldset>
+        <legend>Products</legend>
+        @for (int i = 0; i < products.Count; i++)
+        {
+            <p><input type="hidden" name="Lines[@i].ProductId" value="@products[i].Id">
+               <label asp-for="Lines[i].Quantity">@products[i].Name (@products[i].Price.ToString("F2"))</label>
+               <input asp-for="Lines[i].Quantity" min="0" max="10000"></p>
+        }
+    </fieldset>
+    <button>Save order</button>
+</form>
+<a asp-action="Orders">All orders</a>
